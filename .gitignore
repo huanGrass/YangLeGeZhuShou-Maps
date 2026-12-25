@@ -1,0 +1,10 @@
+*.json
+*.jsonl
+*.log
+*.tmp
+*.png
+*.jpg
+*.webp
+.env
+.DS_Store
+Thumbs.db
