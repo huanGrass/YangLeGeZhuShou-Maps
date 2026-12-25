@@ -16,6 +16,12 @@
 https://api.github.com/repos/huanGrass/YangLeGeZhuShou-Maps/contents/YYYY-MM-DD.json.gz?ref=main
 ```
 
-使用 GitHub Contents API 的默认 JSON 响应时，先对 `content` 字段做 Base64 解码，再用 Gzip 解压并读取 JSON。当天文件尚未发布或开局结构不匹配时，客户端应继续使用本地地图学习。
+使用 GitHub Contents API 的默认 JSON 响应时，先对 `content` 字段做 Base64 解码，再用 Gzip 解压并读取 JSON。如果 API 请求受限，可以通过以下备用地址直接下载 Gzip 文件，跳过 Base64 解码。
 
-[测试下载](https://api.github.com/repos/huanGrass/YangLeGeZhuShou-Maps/contents/probe.json.gz?ref=main)返回的 `probe.json.gz` 解压后为 `{"test":"ok"}`，仅用于检查下载流程。
+```text
+https://raw.githubusercontent.com/huanGrass/YangLeGeZhuShou-Maps/main/YYYY-MM-DD.json.gz
+```
+
+建议缓存已验证的当日文件。当天文件尚未发布、下载失败或开局结构不匹配时，客户端应继续使用本地地图学习。
+
+[API 测试](https://api.github.com/repos/huanGrass/YangLeGeZhuShou-Maps/contents/probe.json.gz?ref=main) 和 [直链测试](https://raw.githubusercontent.com/huanGrass/YangLeGeZhuShou-Maps/main/probe.json.gz) 提供同一个压缩文件。 `probe.json.gz` 解压后为 `{"test":"ok"}`，仅用于检查下载流程。
